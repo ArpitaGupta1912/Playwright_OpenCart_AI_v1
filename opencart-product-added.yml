@@ -1,0 +1,196 @@
+- generic [ref=f7e1]:
+  - navigation [ref=f7e2]:
+    - generic [ref=f7e4]:
+      - list [ref=f7e6]:
+        - listitem [ref=f7e7]:
+          - button [ref=f7e10] [cursor=pointer]:
+            - strong [ref=f7e11]: $
+            - text: Currency
+        - listitem
+      - list [ref=f7e14]:
+        - listitem [ref=f7e15]:
+          - link "123456789" [ref=f7e16] [cursor=pointer]:
+            - /url: http://localhost/opencart/upload/index.php?route=information/contact&language=en-gb
+        - listitem [ref=f7e18]:
+          - button "My Account" [ref=f7e20] [cursor=pointer]
+        - listitem [ref=f7e23]:
+          - link "Wish List (0)" [ref=f7e24] [cursor=pointer]:
+            - /url: http://localhost/opencart/upload/index.php?route=account/wishlist&language=en-gb&customer_token=c1d6f18f4e2d00f83a1894d351
+        - listitem [ref=f7e26]:
+          - link "Shopping Cart" [ref=f7e27] [cursor=pointer]:
+            - /url: http://localhost/opencart/upload/index.php?route=checkout/cart&language=en-gb
+        - listitem [ref=f7e29]:
+          - link "Checkout" [ref=f7e30] [cursor=pointer]:
+            - /url: http://localhost/opencart/upload/index.php?route=checkout/checkout&language=en-gb
+  - banner [ref=f7e32]:
+    - generic [ref=f7e34]:
+      - link [ref=f7e37] [cursor=pointer]:
+        - /url: http://localhost/opencart/upload/index.php?route=common/home&language=en-gb
+        - img "Your Store" [ref=f7e38]
+      - generic [ref=f7e40]:
+        - textbox "Search" [ref=f7e41]: MacBook
+        - button [ref=f7e42] [cursor=pointer]
+      - button "1 item(s) - $602.00" [ref=f7e201] [cursor=pointer]
+  - main [ref=f7e48]:
+    - navigation [ref=f7e50]:
+      - list [ref=f7e52]:
+        - listitem [ref=f7e53]:
+          - link "Desktops" [ref=f7e54] [cursor=pointer]:
+            - /url: http://localhost/opencart/upload/index.php?route=product/category&language=en-gb&path=20
+        - listitem [ref=f7e55]:
+          - link "Laptops & Notebooks" [ref=f7e56] [cursor=pointer]:
+            - /url: http://localhost/opencart/upload/index.php?route=product/category&language=en-gb&path=18
+        - listitem [ref=f7e57]:
+          - link "Components" [ref=f7e58] [cursor=pointer]:
+            - /url: http://localhost/opencart/upload/index.php?route=product/category&language=en-gb&path=25
+        - listitem [ref=f7e59]:
+          - link "Tablets" [ref=f7e60] [cursor=pointer]:
+            - /url: http://localhost/opencart/upload/index.php?route=product/category&language=en-gb&path=57
+        - listitem [ref=f7e61]:
+          - link "Software" [ref=f7e62] [cursor=pointer]:
+            - /url: http://localhost/opencart/upload/index.php?route=product/category&language=en-gb&path=17
+        - listitem [ref=f7e63]:
+          - link "Phones & PDAs" [ref=f7e64] [cursor=pointer]:
+            - /url: http://localhost/opencart/upload/index.php?route=product/category&language=en-gb&path=24
+        - listitem [ref=f7e65]:
+          - link "Cameras" [ref=f7e66] [cursor=pointer]:
+            - /url: http://localhost/opencart/upload/index.php?route=product/category&language=en-gb&path=33
+        - listitem [ref=f7e67]:
+          - link "MP3 Players" [ref=f7e68] [cursor=pointer]:
+            - /url: http://localhost/opencart/upload/index.php?route=product/category&language=en-gb&path=34
+    - generic [ref=f7e69]:
+      - list [ref=f7e70]:
+        - listitem [ref=f7e71]:
+          - link [ref=f7e72] [cursor=pointer]:
+            - /url: http://localhost/opencart/upload/index.php?route=common/home&language=en-gb
+        - listitem [ref=f7e74]:
+          - link "Search" [ref=f7e75] [cursor=pointer]:
+            - /url: http://localhost/opencart/upload/index.php?route=product/search&language=en-gb&search=MacBook
+        - listitem [ref=f7e76]:
+          - link "MacBook" [ref=f7e77] [cursor=pointer]:
+            - /url: http://localhost/opencart/upload/index.php?route=product/product&language=en-gb&search=MacBook&product_id=43
+      - generic [ref=f7e79]:
+        - generic [ref=f7e80]:
+          - generic [ref=f7e82]:
+            - link [ref=f7e83] [cursor=pointer]:
+              - /url: http://localhost/opencart/upload/image/cache/catalog/demo/macbook_1-800x800.jpg
+              - img "MacBook" [ref=f7e84]
+            - generic [ref=f7e85]:
+              - link [ref=f7e86] [cursor=pointer]:
+                - /url: http://localhost/opencart/upload/image/cache/catalog/demo/macbook_3-800x800.jpg
+                - img "MacBook" [ref=f7e87]
+              - link [ref=f7e88] [cursor=pointer]:
+                - /url: http://localhost/opencart/upload/image/cache/catalog/demo/macbook_2-800x800.jpg
+                - img "MacBook" [ref=f7e89]
+              - link [ref=f7e90] [cursor=pointer]:
+                - /url: http://localhost/opencart/upload/image/cache/catalog/demo/macbook_4-800x800.jpg
+                - img "MacBook" [ref=f7e91]
+              - link [ref=f7e92] [cursor=pointer]:
+                - /url: http://localhost/opencart/upload/image/cache/catalog/demo/macbook_5-800x800.jpg
+                - img "MacBook" [ref=f7e93]
+          - generic [ref=f7e94]:
+            - heading "MacBook" [level=1] [ref=f7e95]
+            - list [ref=f7e96]:
+              - listitem [ref=f7e97]:
+                - text: "Brand:"
+                - link "Apple" [ref=f7e98] [cursor=pointer]:
+                  - /url: http://localhost/opencart/upload/index.php?route=product/manufacturer.info&language=en-gb&manufacturer_id=8
+              - listitem [ref=f7e99]: "Product Code: Product 16"
+              - listitem [ref=f7e100]: "Reward Points: 600"
+              - listitem [ref=f7e101]: "Availability: In Stock"
+            - paragraph [ref=f7e103]:
+              - link "0 reviews" [ref=f7e114] [cursor=pointer]:
+                - /url: "#"
+              - text: /
+              - link "Write a review" [ref=f7e115] [cursor=pointer]:
+                - /url: "#"
+            - list [ref=f7e116]:
+              - listitem [ref=f7e117]:
+                - heading "$602.00" [level=2] [ref=f7e118]
+              - listitem [ref=f7e119]: "Ex Tax: $500.00"
+            - generic [ref=f7e121]:
+              - button "Add to Wish List" [ref=f7e122] [cursor=pointer]
+              - button "Compare this Product" [ref=f7e124] [cursor=pointer]
+            - generic [ref=f7e129]:
+              - generic [ref=f7e130]: Qty
+              - textbox [ref=f7e131]: "1"
+              - button "Add to Cart" [ref=f7e132] [cursor=pointer]
+        - tablist [ref=f7e133]:
+          - tab "Description" [selected] [ref=f7e134] [cursor=pointer]
+          - tab "Specification" [ref=f7e135] [cursor=pointer]
+          - tab "Reviews (0)" [ref=f7e136] [cursor=pointer]
+        - generic [ref=f7e137]:
+          - tabpanel [ref=f7e138]:
+            - generic [ref=f7e139]:
+              - paragraph [ref=f7e140]: Intel Core 2 Duo processor
+              - paragraph [ref=f7e141]: Powered by an Intel Core 2 Duo processor at speeds up to 2.16GHz, the new MacBook is the fastest ever.
+              - paragraph [ref=f7e142]: 1GB memory, larger hard drives
+              - paragraph [ref=f7e143]: The new MacBook now comes with 1GB of memory standard and larger hard drives for the entire line perfect for running more of your favorite applications and storing growing media collections.
+              - paragraph [ref=f7e144]: Sleek, 1.08-inch-thin design
+              - paragraph [ref=f7e145]: MacBook makes it easy to hit the road thanks to its tough polycarbonate case, built-in wireless technologies, and innovative MagSafe Power Adapter that releases automatically if someone accidentally trips on the cord.
+              - paragraph [ref=f7e146]: Built-in iSight camera
+              - paragraph [ref=f7e147]: Right out of the box, you can have a video chat with friends or family,2 record a video at your desk, or take fun pictures with Photo Booth
+          - text: "* * *"
+  - contentinfo [ref=f7e148]:
+    - generic [ref=f7e149]:
+      - generic [ref=f7e150]:
+        - generic [ref=f7e151]:
+          - heading "Information" [level=5] [ref=f7e152]
+          - list [ref=f7e153]:
+            - listitem [ref=f7e154]:
+              - link "Terms & Conditions" [ref=f7e155] [cursor=pointer]:
+                - /url: http://localhost/opencart/upload/index.php?route=information/information&language=en-gb&information_id=2
+            - listitem [ref=f7e156]:
+              - link "Delivery Information" [ref=f7e157] [cursor=pointer]:
+                - /url: http://localhost/opencart/upload/index.php?route=information/information&language=en-gb&information_id=4
+            - listitem [ref=f7e158]:
+              - link "About Us" [ref=f7e159] [cursor=pointer]:
+                - /url: http://localhost/opencart/upload/index.php?route=information/information&language=en-gb&information_id=1
+            - listitem [ref=f7e160]:
+              - link "Privacy Policy" [ref=f7e161] [cursor=pointer]:
+                - /url: http://localhost/opencart/upload/index.php?route=information/information&language=en-gb&information_id=3
+        - generic [ref=f7e162]:
+          - heading "Customer Service" [level=5] [ref=f7e163]
+          - list [ref=f7e164]:
+            - listitem [ref=f7e165]:
+              - link "Contact Us" [ref=f7e166] [cursor=pointer]:
+                - /url: http://localhost/opencart/upload/index.php?route=information/contact&language=en-gb
+            - listitem [ref=f7e167]:
+              - link "Returns" [ref=f7e168] [cursor=pointer]:
+                - /url: http://localhost/opencart/upload/index.php?route=account/returns.add&language=en-gb
+            - listitem [ref=f7e169]:
+              - link "Site Map" [ref=f7e170] [cursor=pointer]:
+                - /url: http://localhost/opencart/upload/index.php?route=information/sitemap&language=en-gb
+        - generic [ref=f7e171]:
+          - heading "Extras" [level=5] [ref=f7e172]
+          - list [ref=f7e173]:
+            - listitem [ref=f7e174]:
+              - link "Brands" [ref=f7e175] [cursor=pointer]:
+                - /url: http://localhost/opencart/upload/index.php?route=product/manufacturer&language=en-gb
+            - listitem [ref=f7e176]:
+              - link "Affiliate" [ref=f7e177] [cursor=pointer]:
+                - /url: http://localhost/opencart/upload/index.php?route=account/affiliate&language=en-gb&customer_token=c1d6f18f4e2d00f83a1894d351
+            - listitem [ref=f7e178]:
+              - link "Specials" [ref=f7e179] [cursor=pointer]:
+                - /url: http://localhost/opencart/upload/index.php?route=product/special&language=en-gb&customer_token=c1d6f18f4e2d00f83a1894d351
+        - generic [ref=f7e180]:
+          - heading "My Account" [level=5] [ref=f7e181]
+          - list [ref=f7e182]:
+            - listitem [ref=f7e183]:
+              - link "My Account" [ref=f7e184] [cursor=pointer]:
+                - /url: http://localhost/opencart/upload/index.php?route=account/account&language=en-gb&customer_token=c1d6f18f4e2d00f83a1894d351
+            - listitem [ref=f7e185]:
+              - link "Order History" [ref=f7e186] [cursor=pointer]:
+                - /url: http://localhost/opencart/upload/index.php?route=account/order&language=en-gb&customer_token=c1d6f18f4e2d00f83a1894d351
+            - listitem [ref=f7e187]:
+              - link "Wish List" [ref=f7e188] [cursor=pointer]:
+                - /url: http://localhost/opencart/upload/index.php?route=account/wishlist&language=en-gb&customer_token=c1d6f18f4e2d00f83a1894d351
+            - listitem [ref=f7e189]:
+              - link "Newsletter" [ref=f7e190] [cursor=pointer]:
+                - /url: http://localhost/opencart/upload/index.php?route=account/newsletter&language=en-gb&customer_token=c1d6f18f4e2d00f83a1894d351
+      - separator [ref=f7e191]
+      - paragraph [ref=f7e192]:
+        - text: Powered By
+        - link "OpenCart" [ref=f7e193] [cursor=pointer]:
+          - /url: https://www.opencart.com
+        - text: Your Store © 2026

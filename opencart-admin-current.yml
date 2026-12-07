@@ -1,0 +1,19 @@
+- generic [ref=f1e2]:
+  - banner [ref=f1e3]:
+    - link [ref=f1e5] [cursor=pointer]:
+      - /url: http://localhost/opencart/upload/admin/index.php?route=common/login
+      - img "OpenCart" [ref=f1e6]
+  - generic [ref=f1e11]:
+    - generic [ref=f1e12]: Please enter your login details.
+    - generic [ref=f1e15]:
+      - generic [ref=f1e16]:
+        - generic [ref=f1e17]: Username
+        - textbox "Username" [ref=f1e21]
+      - generic [ref=f1e22]:
+        - generic [ref=f1e23]: Password
+        - textbox "Password" [ref=f1e27]
+      - button "Login" [ref=f1e29] [cursor=pointer]
+  - contentinfo [ref=f1e31]:
+    - link "OpenCart" [ref=f1e32] [cursor=pointer]:
+      - /url: https://www.opencart.com
+    - text: © 2009-2026 All Rights Reserved.
