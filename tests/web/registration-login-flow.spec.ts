@@ -20,6 +20,7 @@ test('Customer registration flow @master @sanity @regression @web', async ({
   const firstName = RandomDataUtil.getFirstName();
   const lastName = RandomDataUtil.getLastName();
   const email = `registration${Date.now()}-${RandomDataUtil.getUsername()}@example.com`;
+  const telephone = RandomDataUtil.getPhoneNumber();
   const password = `${RandomDataUtil.getPassword(12)}A1!`;
 
   await test.step('1) Open the registration page', async () => {
@@ -28,7 +29,7 @@ test('Customer registration flow @master @sanity @regression @web', async ({
   });
 
   await test.step('2) Register a unique customer', async () => {
-    await registerPage.completeRegistration(firstName, lastName, email, password);
+    await registerPage.completeRegistration(firstName, lastName, email, password, telephone);
     expect(await accountSuccessPage.isAccountCreated()).toBeTruthy();
   });
 
@@ -50,11 +51,12 @@ test('Valid customer login flow @master @sanity @regression @web', async ({
   const firstName = RandomDataUtil.getFirstName();
   const lastName = RandomDataUtil.getLastName();
   const email = `login${Date.now()}-${RandomDataUtil.getUsername()}@example.com`;
+  const telephone = RandomDataUtil.getPhoneNumber();
   const password = `${RandomDataUtil.getPassword(12)}A1!`;
 
   await test.step('1) Create a unique customer for login', async () => {
     await homePage.clickRegister();
-    await registerPage.completeRegistration(firstName, lastName, email, password);
+    await registerPage.completeRegistration(firstName, lastName, email, password, telephone);
     expect(await accountSuccessPage.isAccountCreated()).toBeTruthy();
     await accountSuccessPage.clickContinue();
     expect(await myAccountPage.isMyAccountPageExists()).toBeTruthy();

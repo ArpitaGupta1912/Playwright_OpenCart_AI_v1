@@ -26,7 +26,7 @@ export class LoginPage {
   async login(email: string, password: string): Promise<void> {
     await this.emailField.fill(email);
     await this.passwordField.fill(password);
-    await this.page.locator('#form-login').evaluate((form: HTMLFormElement) => form.requestSubmit());
+    await this.loginButton.click();
     await this.page.waitForURL(/route=account\/account/, { timeout: 10000 });
   }
 }

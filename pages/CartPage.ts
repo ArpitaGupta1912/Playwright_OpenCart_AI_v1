@@ -18,7 +18,7 @@ export class CartPage {
    * @returns Promise<void>
    */
   async openCart(): Promise<void> {
-    await this.page.getByRole('link', { name: 'Shopping Cart', exact: true }).click();
+    await this.page.getByRole('link', { name: /Shopping Cart/ }).click();
   }
 
   /**
@@ -42,8 +42,8 @@ export class CartPage {
    * Gets the quantity entered for the expected product.
    * @returns Promise<string>
    */
-  async getQuantity(): Promise<string> {
-    return await this.page.getByRole('row').filter({ hasText: 'MacBook' }).getByRole('textbox').inputValue();
+  async getQuantity(productName: string): Promise<string> {
+    return await this.page.getByRole('row').filter({ hasText: productName }).getByRole('textbox').inputValue();
   }
 
   /**
@@ -52,8 +52,15 @@ export class CartPage {
    * @param totalPrice - Expected total price
    * @returns Promise<boolean>
    */
-  async verifyPrices(unitPrice: string, totalPrice: string): Promise<boolean> {
-    const cartText = await this.page.getByRole('table').innerText();
-    return cartText.includes(unitPrice) && cartText.includes(totalPrice);
+  async verifyPrices(productName: string, unitPrice: string, totalPrice: string): Promise<boolean> {
+    const productRow = this.page.getByRole('row').filter({ hasText: productName });
+    const totalRow = this.page.getByRole('row').filter({
+      has: this.page.getByText('Total:', { exact: true })
+    });
+    const unitPriceCell = await productRow.getByRole('cell').nth(4).innerText();
+    const productTotalCell = await productRow.getByRole('cell').nth(5).innerText();
+    const cartTotalCell = await totalRow.getByRole('cell').last().innerText();
+
+    return unitPriceCell === unitPrice && productTotalCell === totalPrice && cartTotalCell === totalPrice;
   }
 }

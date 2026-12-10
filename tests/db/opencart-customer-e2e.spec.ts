@@ -11,16 +11,19 @@ test('OpenCart customer UI, admin, and MySQL E2E @master @db @e2e', async ({
   adminCustomerPage,
   page
 }) => {
+  const dbAppUrl = process.env.DB_WEB_APP_URL || 'http://localhost/opencart/upload/';
   const firstName = 'DB' + RandomDataUtil.getFirstName();
   const lastName = 'Test' + RandomDataUtil.getLastName();
   const email = `dbtest${Date.now()}@example.com`;
+  const telephone = RandomDataUtil.getPhoneNumber();
   const password = 'DBTest123!';
 
   await test.step('1) Register customer through the frontend', async () => {
+    await page.goto(dbAppUrl);
     await homePage.clickRegister();
     expect(await registerPage.isRegisterPageExists()).toBeTruthy();
 
-    await registerPage.completeRegistration(firstName, lastName, email, password);
+    await registerPage.completeRegistration(firstName, lastName, email, password, telephone);
     expect(await accountSuccessPage.isAccountCreated()).toBeTruthy();
 
     await accountSuccessPage.clickContinue();
@@ -28,14 +31,14 @@ test('OpenCart customer UI, admin, and MySQL E2E @master @db @e2e', async ({
   });
 
   await test.step('2) Verify customer in the Admin Portal', async () => {
-    await adminLoginPage.open();
+    await adminLoginPage.open(dbAppUrl);
     await adminLoginPage.login(
       process.env.ADMIN_USERNAME || 'admin',
       process.env.ADMIN_PASSWORD || 'admin'
     );
 
     expect(await adminLoginPage.isDashboardVisible(), 'Admin credentials must authenticate').toBeTruthy();
-    await adminCustomerPage.open();
+    await adminCustomerPage.open(dbAppUrl);
     await adminCustomerPage.searchByEmail(email);
     expect(
       await adminCustomerPage.verifyCustomer(firstName, lastName, email),

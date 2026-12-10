@@ -5,9 +5,13 @@ export class HomePage {
 
   // Locators
   private readonly myAccountButton: Locator;
+  private readonly myAccountLink: Locator;
   private readonly registerLink: Locator;
   private readonly loginLink: Locator;
   private readonly logoutLink: Locator;
+  private readonly accountLogoutLink: Locator;
+  private readonly loginForm: Locator;
+  private readonly registerContinueLink: Locator;
   private readonly searchBox: Locator;
   private readonly searchButton: Locator;
 
@@ -16,9 +20,13 @@ export class HomePage {
 
     // Initialize locators with CSS selectors
     this.myAccountButton = page.getByRole('button', { name: 'My Account' });
+    this.myAccountLink = page.locator('#top').getByRole('link', { name: /My Account/ });
     this.registerLink = page.locator('#top').getByRole('link', { name: 'Register', exact: true });
     this.loginLink = page.locator('#top').getByRole('link', { name: 'Login', exact: true });
     this.logoutLink = page.locator('#top').getByRole('link', { name: 'Logout', exact: true });
+    this.accountLogoutLink = page.getByRole('link', { name: 'Logout', exact: true });
+    this.loginForm = page.locator('#form-login');
+    this.registerContinueLink = page.locator('#content').getByRole('link', { name: 'Continue', exact: true });
     this.searchBox = page.getByRole('textbox', { name: 'Search' });
     this.searchButton = page.getByRole('button').filter({ hasText: /^$/ });
   }
@@ -28,7 +36,12 @@ export class HomePage {
    * @returns Promise<void>
    */
   async clickMyAccount(): Promise<void> {
-    await this.myAccountButton.click();
+    if (await this.myAccountButton.isVisible()) {
+      await this.myAccountButton.click();
+      return;
+    }
+
+    await this.myAccountLink.click();
   }
 
   /**
@@ -37,7 +50,12 @@ export class HomePage {
    */
   async clickRegister(): Promise<void> {
     await this.clickMyAccount();
-    await this.registerLink.click();
+    if (await this.registerLink.isVisible()) {
+      await this.registerLink.click();
+      return;
+    }
+
+    await this.registerContinueLink.click();
   }
 
   /**
@@ -46,7 +64,14 @@ export class HomePage {
    */
   async clickLogin(): Promise<void> {
     await this.clickMyAccount();
-    await this.loginLink.click();
+    if (await this.loginLink.isVisible()) {
+      await this.loginLink.click();
+      return;
+    }
+
+    if (!(await this.loginForm.isVisible())) {
+      await this.page.getByRole('link', { name: 'Login', exact: true }).click();
+    }
   }
 
   /**
@@ -55,7 +80,12 @@ export class HomePage {
    */
   async clickLogout(): Promise<void> {
     await this.clickMyAccount();
-    await this.logoutLink.click();
+    if (await this.logoutLink.isVisible()) {
+      await this.logoutLink.click();
+      return;
+    }
+
+    await this.accountLogoutLink.click();
   }
 
   /**

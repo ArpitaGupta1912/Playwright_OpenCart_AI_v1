@@ -21,8 +21,9 @@ export class AdminLoginPage {
    * Opens the OpenCart admin login page.
    * @returns Promise<void>
    */
-  async open(): Promise<void> {
-    await this.page.goto(`${process.env.WEB_APP_URL || 'http://localhost/opencart/upload/'}admin/index.php`);
+  async open(appUrl: string): Promise<void> {
+    const baseUrl = appUrl.endsWith('/') ? appUrl : `${appUrl}/`;
+    await this.page.goto(`${baseUrl}admin/index.php`);
   }
 
   /**

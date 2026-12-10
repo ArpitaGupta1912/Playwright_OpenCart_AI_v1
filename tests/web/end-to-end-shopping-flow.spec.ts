@@ -29,14 +29,16 @@ test('End-to-end shopping flow @master @sanity @regression @web @end-to-end', as
   const firstName = 'Playwright';
   const lastName = 'User';
   const email = `playwright${Date.now()}@example.com`;
+  const telephone = RandomDataUtil.getPhoneNumber();
   const password = 'Playwright123!';
   const product = Helper.getProductDetails();
+  let productPrice = '';
 
   await test.step('1) Register a new customer', async () => {
     await homePage.clickRegister();
     expect(await registerPage.isRegisterPageExists()).toBeTruthy();
 
-    await registerPage.completeRegistration(firstName, lastName, email, password);
+    await registerPage.completeRegistration(firstName, lastName, email, password, telephone);
     expect(await accountSuccessPage.isAccountCreated()).toBeTruthy();
 
     await accountSuccessPage.clickContinue();
@@ -60,6 +62,7 @@ test('End-to-end shopping flow @master @sanity @regression @web @end-to-end', as
 
     await searchResultsPage.openProduct(product.productName);
     expect(await productPage.isProductPageExists(product.productName)).toBeTruthy();
+    productPrice = await productPage.getPrice();
   });
 
   await test.step('5) Add MacBook to the cart', async () => {
@@ -70,7 +73,7 @@ test('End-to-end shopping flow @master @sanity @regression @web @end-to-end', as
     await cartPage.openCart();
     expect(await cartPage.isCartPageExists()).toBeTruthy();
     expect(await cartPage.isProductInCart(product.productName)).toBeTruthy();
-    expect(await cartPage.getQuantity()).toBe(product.productQuantity);
-    expect(await cartPage.verifyPrices(product.totalPrice, product.totalPrice)).toBeTruthy();
+    expect(await cartPage.getQuantity(product.productName)).toBe(product.productQuantity);
+    expect(await cartPage.verifyPrices(product.productName, productPrice, productPrice)).toBeTruthy();
   });
 });

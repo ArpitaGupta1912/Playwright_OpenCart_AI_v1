@@ -10,7 +10,7 @@ export class MyAccountPage {
     this.page = page;
 
     // Initialize locators with CSS selectors
-    this.accountHeading = page.getByRole('heading', { name: 'My Account', level: 1, exact: true });
+    this.accountHeading = page.locator('#content').getByRole('heading', { name: 'My Account', exact: true });
   }
 
   /**
@@ -18,6 +18,7 @@ export class MyAccountPage {
    * @returns Promise<boolean>
    */
   async isMyAccountPageExists(): Promise<boolean> {
-    return await this.accountHeading.isVisible();
+    await this.accountHeading.waitFor({ state: 'visible', timeout: 10000 });
+    return true;
   }
 }

@@ -5,6 +5,7 @@ export class ProductPage {
 
   // Locators
   private readonly productHeading: Locator;
+  private readonly productPrice: Locator;
   private readonly quantityField: Locator;
   private readonly addToCartButton: Locator;
 
@@ -13,6 +14,7 @@ export class ProductPage {
 
     // Initialize locators with CSS selectors
     this.productHeading = page.getByRole('heading', { level: 1 });
+    this.productPrice = page.locator('#content').getByRole('heading', { level: 2 }).first();
     this.quantityField = page.locator('input[name="quantity"]');
     this.addToCartButton = page.getByRole('button', { name: 'Add to Cart' });
   }
@@ -23,7 +25,13 @@ export class ProductPage {
    * @returns Promise<boolean>
    */
   async isProductPageExists(productName: string): Promise<boolean> {
-    return await this.page.getByRole('heading', { name: productName, level: 1 }).isVisible();
+    const heading = this.page.getByRole('heading', { name: productName, level: 1, exact: true });
+    await heading.waitFor({ state: 'visible', timeout: 10000 });
+    return true;
+  }
+
+  async getPrice(): Promise<string> {
+    return (await this.productPrice.innerText()).trim();
   }
 
   /**

@@ -21,9 +21,10 @@ export class AdminCustomerPage {
    * Opens the OpenCart customer list.
    * @returns Promise<void>
    */
-  async open(): Promise<void> {
+  async open(appUrl: string): Promise<void> {
     const userToken = new URL(this.page.url()).searchParams.get('user_token');
-    await this.page.goto(`${process.env.WEB_APP_URL || 'http://localhost/opencart/upload/'}admin/index.php?route=customer/customer&user_token=${userToken}`);
+    const baseUrl = appUrl.endsWith('/') ? appUrl : `${appUrl}/`;
+    await this.page.goto(`${baseUrl}admin/index.php?route=customer/customer&user_token=${userToken}`);
   }
 
   /**
@@ -44,7 +45,9 @@ export class AdminCustomerPage {
    * @returns Promise<boolean>
    */
   async verifyCustomer(firstName: string, lastName: string, email: string): Promise<boolean> {
-    const tableText = await this.customerTable.innerText();
-    return tableText.includes(firstName) && tableText.includes(lastName) && tableText.includes(email);
+    const customerRow = this.customerTable.getByRole('row').filter({ hasText: email });
+    await customerRow.waitFor({ state: 'visible' });
+    const rowText = await customerRow.innerText();
+    return rowText.includes(firstName) && rowText.includes(lastName) && rowText.includes(email);
   }
 }

@@ -6,8 +6,7 @@ export class Helper {
   static getProductDetails() {
     return {
       productName: 'MacBook',
-      productQuantity: '1',
-      totalPrice: '$602.00'
+      productQuantity: '1'
     };
   }
 
